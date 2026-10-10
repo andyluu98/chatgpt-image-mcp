@@ -31,7 +31,11 @@ def generate_image(prompt: str, aspect: str = "16:9", n: int = 1,
     dragging an image into ChatGPT). ref_mode='logo' (alias 'asset') tells the
     model to place that real logo/brand asset into the image EXACTLY as given
     (no redraw/invent) — use this for logos. ref_mode='style' (default) borrows
-    only the reference's look (palette/layout/typography), not its content."""
+    only the reference's look (palette/layout/typography), not its content.
+    ref_mode='render' (aliases 'restyle', 'architecture') restyles a 3D render
+    of a building: massing, floors, openings, roof and camera stay the same,
+    only materials, lighting and landscaping change; enhance is skipped.
+    Pass absolute paths for ref_image and out_dir."""
     from cgimg.engine.generate import generate_image as _gen
     return {"paths": _gen(prompt, aspect=aspect, n=n, out_dir=out_dir,
                           enhance=enhance, style=style,

@@ -63,8 +63,28 @@ _REF_LOGO_SUFFIX = (
 )
 
 
+_REF_RENDER_SUFFIX = (
+    " QUAN TRỌNG: Ảnh đính kèm là ẢNH RENDER 3D của một công trình thật đã có bản vẽ. "
+    "Hãy GIỮ NGUYÊN kiến trúc: hình khối, số tầng, chiều cao tầng, vị trí và kích thước "
+    "cửa, ban công, mái, góc máy, tiêu cự và bố cục khung hình. Chỉ thay đổi vật liệu, "
+    "màu sắc, ánh sáng, thời điểm trong ngày, cảnh quan, cây xanh và không khí theo phong "
+    "cách mô tả ở trên. Không thêm tầng, không bớt cửa, không đổi hình dáng mái, không "
+    "thêm chữ hay logo. (IMPORTANT: the attached image is a 3D RENDER of a real, already "
+    "drawn building. Keep the architecture EXACTLY: massing, number of floors, floor "
+    "heights, position and size of every opening, balconies, roof shape, camera angle, "
+    "focal length and framing. Change ONLY materials, colors, lighting, time of day, "
+    "landscaping and mood to match the style described above. Do not add or remove "
+    "floors or openings, do not reshape the roof, do not add text or logos.)"
+)
+
+# Aliases that mean "restyle this render, keep the building".
+_RENDER_MODES = ("render", "restyle", "architecture")
+
+
 def _ref_suffix(ref_mode: str) -> str:
     """Pick the reference-image instruction for the given mode."""
+    if ref_mode in _RENDER_MODES:
+        return _REF_RENDER_SUFFIX
     return _REF_LOGO_SUFFIX if ref_mode in ("logo", "asset") else _REF_STYLE_SUFFIX
 
 
@@ -90,8 +110,14 @@ def generate_image(
         (palette, layout, typography, mood); its text/content is NOT copied.
       ref_mode="logo" (alias "asset") — the reference IS a real logo/brand asset;
         the model places it into the image exactly as given (no redraw/invent).
+      ref_mode="render" (aliases "restyle", "architecture") - the reference is a
+        3D render of a building; keep massing, openings and camera, change only
+        materials, lighting and landscaping. The enhancer is skipped in this mode
+        because it would rewrite the prompt into an infographic.
     """
     size = resolve_size(aspect)
+    if ref_image and ref_mode in _RENDER_MODES:
+        enhance = False
     if enhance:
         prompt = enhance_prompt(prompt, style=style)
         print(f"[enhance] prompt expanded to {len(prompt)} chars", file=sys.stderr)

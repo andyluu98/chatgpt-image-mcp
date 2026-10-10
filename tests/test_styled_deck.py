@@ -34,3 +34,13 @@ def test_ref_suffix_style_mode_says_do_not_copy():
     assert "PHONG CÁCH" in style and "KHÔNG sao chép" in style
     # the two modes must give different instructions
     assert style != _ref_suffix("logo")
+
+
+def test_ref_suffix_render_mode_keeps_architecture():
+    from cgimg.engine.generate import _ref_suffix
+    render = _ref_suffix("render")
+    assert "GIỮ NGUYÊN kiến trúc" in render
+    assert "Keep the architecture EXACTLY" in render
+    assert _ref_suffix("restyle") == render  # alias
+    assert _ref_suffix("architecture") == render  # alias
+    assert render not in (_ref_suffix("style"), _ref_suffix("logo"))

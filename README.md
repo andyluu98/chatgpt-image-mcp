@@ -95,7 +95,17 @@ The config is the **same shape for Claude Code, Codex, and Antigravity**:
 Replace `cwd` with the absolute path where you cloned the repo (e.g. `F:\\chatgpt-image-mcp` on Windows — note the doubled backslashes in JSON). For Claude Code you can instead run:
 
 ```bash
-claude mcp add chatgpt-image -- uv run cgimg-mcp
+claude mcp add chatgpt-image -s user -- uv run --directory "<absolute path to the cloned repo>" cgimg-mcp
+```
+
+`-s user` makes the server available in every folder; `--directory` lets `uv` find the project from any working directory.
+
+### Restyle a building render (`ref_mode="render"`)
+
+Pass a 3D render (Blender, SketchUp, Lumion...) as `ref_image` with `ref_mode="render"` (aliases `restyle`, `architecture`). The model keeps massing, floors, openings, roof and camera, and changes only materials, lighting and landscaping. The prompt enhancer is skipped in this mode.
+
+```bash
+uv run cgimg gen "Indochine style, warm afternoon light" --ref-image render.png --ref-mode render --out out
 ```
 
 ## MCP tools

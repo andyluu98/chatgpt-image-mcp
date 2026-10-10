@@ -79,9 +79,10 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--ref-image", dest="ref_image", default=None,
                    help="path to a reference image the model SEES while drawing")
     g.add_argument("--ref-mode", dest="ref_mode", default="style",
-                   choices=["style", "logo", "asset"],
+                   choices=["style", "logo", "asset", "render", "restyle", "architecture"],
                    help="'logo'/'asset' = place that real logo into the image; "
-                        "'style' = borrow only its look (default)")
+                        "'style' = borrow only its look (default); "
+                        "'render' = restyle a building render, keep its architecture")
     g.set_defaults(func=_cmd_gen, enhance=True)
 
     pp = sub.add_parser("ppt")
